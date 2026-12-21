@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Waleed — AI &amp; Machine Learning Engineer</title>
+<meta name="description" content="Ahmed Waleed is an AI and machine learning engineer in Cairo, working on real-time computer vision and generative AI systems.">
+<meta name="author" content="Ahmed Waleed">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script>
+/* Pick the theme before first paint so there is no flash. */
+(function () {
+  var param = new URLSearchParams(location.search).get('theme');
+  var stored = null;
+  try { stored = localStorage.getItem('theme'); } catch (e) {}
+  var theme = (param === 'dark' || param === 'light') ? param : (stored === 'dark' ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="container topbar__inner">
+    <a class="topbar__name" href="#top">Ahmed Waleed</a>
+    <nav class="topbar__nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a class="topbar__cta" href="#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero container" id="top">
+    <div class="hero__text">
+      <p class="eyebrow">AI &amp; Machine Learning Engineer</p>
+      <h1>Ahmed Waleed</h1>
+      <p class="lead">I build AI systems that leave the notebook: real-time computer vision on live video, and generative AI that stays grounded in a real source of truth.</p>
+      <p class="hero__meta">Cairo, Egypt &nbsp;·&nbsp; Open to AI and ML engineering roles</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="mailto:Ahmed.waled075@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed-waleed-aldahman" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Dahmanjr" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="hero__photo">
+      <img src="assets/img/ahmed.jpg" alt="Ahmed Waleed" width="600" height="600">
+    </div>
+  </section>
+
+  <section class="container what">
+    <div class="what__card">
+      <p class="label">Computer vision</p>
+      <p>Detection, recognition and tracking on live video, built to run on the hardware a site already has.</p>
+    </div>
+    <div class="what__card">
+      <p class="label">Generative AI</p>
+      <p>Retrieval-augmented assistants and agent workflows that answer from a known dataset instead of guessing.</p>
+    </div>
+    <div class="what__card">
+      <p class="label">Delivery</p>
+      <p>Model to service to interface: FastAPI and Flask backends, Streamlit front ends, Docker.</p>
+    </div>
+  </section>
+
+  <section class="container section" id="work">
+    <div class="section__head">
+      <p class="label">Selected work</p>
+      <h2>Three systems, running</h2>
+      <p class="section__lead">Three systems built end to end: the problem, what I built, and the trade-off I accepted to ship it.</p>
+    </div>
+
+    <article class="project">
+      <figure class="video" data-video="assets/video/mask-compliance.mp4">
+        <div class="video__frame">
+          <img src="assets/img/poster-mask.jpg" alt="Illustration of a wall of live camera feeds with one feed highlighted">
+        </div>
+        <div class="video__meta">
+          <p class="video__slot">
+            <span class="video__dot" aria-hidden="true"></span>
+            <span>Screen recording slot</span>
+            <code>assets/video/mask-compliance.mp4</code>
+          </p>
+          <a class="video__demo" href="https://www.linkedin.com/posts/ahmed-waleed-aldahman_artificialintelligence-computervision-deeplearning-activity-7483915062471106560-XUG3" target="_blank" rel="noopener">Post on LinkedIn<span aria-hidden="true">↗</span></a>
+        </div>
+      </figure>
+      <div class="project__head">
+        <p class="case__kicker">Computer vision · 2026</p>
+        <h3>Real-time mask compliance detection</h3>
+        <p class="project__summary">A live camera feed becomes a compliance record, without anyone standing there with a clipboard.</p>
+      </div>
+      <div class="project__fields">
+        <div class="field">
+          <p class="label">Problem</p>
+          <p>Checking mask compliance across a site means someone standing there with a clipboard, and the record of who was checked and when stays thin.</p>
+        </div>
+        <div class="field">
+          <p class="label">What I built</p>
+          <p>A web app that takes a live camera feed in the browser, detects faces and sorts each one into mask, no mask, or worn incorrectly. Each person keeps a stable ID so the same face is not counted twice, a confidence slider sets how sure the app must be before it logs a face, and every event lands in a timestamped Excel report with the status colour-coded. A desktop build swaps in a YOLOv8 face and mask detector when trained weights are present.</p>
+        </div>
+        <div class="field">
+          <p class="label">The trade-off</p>
+          <p>The browser build detects faces with Haar cascades and classifies mask status with a skin-tone ratio in HSV. That is what keeps it running on a laptop with no GPU, and it costs accuracy in unusual lighting and on darker skin tones. The YOLO path is the more accurate one, but it needs weights the project does not ship.</p>
+        </div>
+      </div>
+      <ul class="tags" aria-label="Stack">
+        <li>Python</li><li>OpenCV</li><li>Streamlit</li><li>streamlit-webrtc</li><li>OpenPyXL</li><li>YOLOv8</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <div class="repoblock">
+        <div class="repoblock__text">
+          <p class="repoblock__label">Code on GitHub</p>
+          <p class="repoblock__repo">Dahmanjr / face-recognition-attendance</p>
+        </div>
+        <a class="btn" href="https://github.com/Dahmanjr/face-recognition-attendance" target="_blank" rel="noopener">Open repository<span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project__head">
+        <p class="case__kicker">Computer vision · 2026</p>
+        <h3>Face recognition and attendance logging</h3>
+        <p class="project__summary">Enrol a face once, and the register writes itself as people walk in.</p>
+      </div>
+      <div class="project__fields">
+        <div class="field">
+          <p class="label">Problem</p>
+          <p>Roll call is slow, and a name on a sheet says nothing about who was actually in the room.</p>
+        </div>
+        <div class="field">
+          <p class="label">What I built</p>
+          <p>A desktop application that enrols a student by capturing face samples from a webcam, trains an LBPH recogniser on those samples, then marks attendance from a live feed and writes a dated row per recognised student to a CSV. Enrolment, training and recognition all sit behind an admin password, and the app keeps its student records and trained model between sessions.</p>
+        </div>
+        <div class="field">
+          <p class="label">The trade-off</p>
+          <p>LBPH trains in seconds on a CPU with no deep learning stack, so the whole system runs offline on ordinary lab machines. It needs a clean enrolment set per person, and recognition drops when the camera or the lighting differs from that set.</p>
+        </div>
+      </div>
+      <ul class="tags" aria-label="Stack">
+        <li>Python</li><li>OpenCV</li><li>Haar cascade</li><li>LBPH</li><li>Tkinter</li><li>pandas</li>
+      </ul>
+    </article>
+
+    <article class="project">
+      <div class="repoblock">
+        <div class="repoblock__text">
+          <p class="repoblock__label">Code on GitHub</p>
+          <p class="repoblock__repo">Dahmanjr / liver-cancer-detection-resnet50</p>
+        </div>
+        <a class="btn" href="https://github.com/Dahmanjr/liver-cancer-detection-resnet50" target="_blank" rel="noopener">Open repository<span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="project__head">
+        <p class="case__kicker">Deep learning · 2026</p>
+        <h3>Liver cancer detection and staging, ResNet-50</h3>
+        <p class="project__summary">A CT volume in, a tumour call out, with the whole run reproducible from the notebook.</p>
+      </div>
+      <div class="project__fields">
+        <div class="field">
+          <p class="label">Problem</p>
+          <p>Reading CT volumes for liver tumours and staging what is found takes time, and the work is repetitive in a way that invites error.</p>
+        </div>
+        <div class="field">
+          <p class="label">What I built</p>
+          <p>A pipeline for CT volumes end to end: NIfTI loading, preprocessing, a fine-tuned ResNet-50, then training and evaluation with sample predictions on held-out slices. The notebook carries the full run so the result can be reproduced from the data.</p>
+        </div>
+        <div class="field">
+          <p class="label">The trade-off</p>
+          <p>This one is research and learning work on a public dataset, not a clinical tool. The notebook is the deliverable, and the evaluation it prints is the only claim I make about it.</p>
+        </div>
+      </div>
+      <ul class="tags" aria-label="Stack">
+        <li>Python</li><li>TensorFlow / Keras</li><li>ResNet-50</li><li>fastai</li><li>nibabel</li><li>OpenCV</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="container section" id="more">
+    <div class="section__head">
+      <p class="label">Also built</p>
+      <h2>Two systems built for companies</h2>
+      <p class="section__lead">Both were built for an employer, so the systems and the code stay theirs. Each has a public demo; what I can share here is the problem and what I did about it.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <figure class="video video--card" data-video="assets/video/shoplifting-detection.mp4">
+          <div class="video__frame">
+            <img src="assets/img/poster-shoplifting.jpg" alt="The detection system flagging a person in a shop doorway">
+          </div>
+          <div class="video__meta">
+            <p class="video__slot">
+              <span class="video__dot" aria-hidden="true"></span>
+              <span>Screen recording slot</span>
+              <code>assets/video/shoplifting-detection.mp4</code>
+            </p>
+          </div>
+        </figure>
+        <h3>Real-time shoplifting detection</h3>
+        <p class="card__problem">Surveillance records incidents but does not understand them, and nobody can watch every feed.</p>
+        <p>I built the detection system behind it: YOLO11 finds people and products, ByteTrack keeps each person's identity across frames, and an AI agent reads the sequence of actions rather than single frames, so ordinary browsing is not flagged as theft. It runs on recorded footage and on live RTSP streams from existing CCTV.</p>
+        <ul class="tags" aria-label="Stack">
+          <li>YOLO11</li><li>ByteTrack</li><li>OpenCV</li><li>AI agents</li>
+        </ul>
+        <p class="card__meta"><span>Client work</span> · <span>code not public</span></p>
+        <a class="arrow-link" href="https://www.linkedin.com/posts/ahmed-waleed-aldahman_artificialintelligence-computervision-deeplearning-activity-7482061825338171392-dwXM" target="_blank" rel="noopener">Post on LinkedIn<span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <figure class="video video--card" data-video="assets/video/fitness-coach.mp4">
+          <div class="video__frame">
+            <img src="assets/img/poster-fitness.jpg" alt="The fitness coach answering a question with a beginner workout">
+          </div>
+          <div class="video__meta">
+            <p class="video__slot">
+              <span class="video__dot" aria-hidden="true"></span>
+              <span>Screen recording slot</span>
+              <code>assets/video/fitness-coach.mp4</code>
+            </p>
+          </div>
+        </figure>
+        <h3>AI fitness coach</h3>
+        <p class="card__problem">Fitness advice online is generic, and a plan written for a generic reader is a plan nobody follows.</p>
+        <p>I built a coaching bot that answers from a curated fitness knowledge base instead of open-ended generation, covering workouts, nutrition and recovery, and deployed it with Gradio so anyone could try it in a browser. Built during my internship at Tips Hindawi.</p>
+        <ul class="tags" aria-label="Stack">
+          <li>RAG</li><li>LLM</li><li>Gradio</li>
+        </ul>
+        <p class="card__meta"><span>Internship work</span> · <span>code not public</span></p>
+        <a class="arrow-link" href="https://www.linkedin.com/posts/ahmed-waleed-aldahman_ai-machinelearning-rag-activity-7396979857827700736-G7kl" target="_blank" rel="noopener">Post on LinkedIn<span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+
+    <div class="more">
+      <p class="label">More on GitHub</p>
+      <ul class="more-list">
+        <li>
+          <a href="https://github.com/Dahmanjr/senjer-ai-sales-agent" target="_blank" rel="noopener">
+            <strong>Senjer AI sales agent</strong>
+            <span>A Streamlit chat app for a fragrance brand, answering product and recommendation questions from a retrieval-backed knowledge base.</span>
+            <em>Python · RAG</em>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/Dahmanjr/catbot-schools-assistant" target="_blank" rel="noopener">
+            <strong>CatBot schools assistant</strong>
+            <span>An Arabic-first assistant for Egypt's Applied Technology Schools, answering from a curated dataset of 117 schools.</span>
+            <em>Python · Arabic NLP</em>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" id="experience">
+    <div class="section__head">
+      <p class="label">Experience</p>
+      <h2>Where I have worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="role">
+        <p class="role__date">Apr – Jul 2026</p>
+        <div>
+          <h3>AI Intern <span class="role__org">Invent Solution</span></h3>
+          <p>Computer vision pipelines for multi-object tracking and semantic segmentation on live surveillance feeds.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="role__date">Aug 2025 – Jan 2026</p>
+        <div>
+          <h3>AI Agent Builder <span class="role__org">AI MICROMIND</span></h3>
+          <p>Autonomous multi-agent systems and enterprise retrieval-augmented generation pipelines.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="role__date">Oct – Dec 2025</p>
+        <div>
+          <h3>Generative AI Engineering Intern <span class="role__org">Tips Hindawi</span></h3>
+          <p>LLM pipelines, transformer fine-tuning and prompt workflows, 126 hours.</p>
+        </div>
+      </div>
+      <div class="role">
+        <p class="role__date">Sep – Dec 2024</p>
+        <div>
+          <h3>AI Developer Intern <span class="role__org">IDEAS &amp; Concepts</span></h3>
+          <p>Computer vision, NLP and predictive models with the in-house IT team, 160 hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="skills">
+    <div class="section__head">
+      <p class="label">Skills</p>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills">
+      <div class="skills__group">
+        <p class="label">Computer vision</p>
+        <ul class="tags"><li>OpenCV</li><li>YOLO</li><li>Object tracking</li><li>Semantic segmentation</li><li>Haar cascades</li><li>LBPH</li></ul>
+      </div>
+      <div class="skills__group">
+        <p class="label">Machine learning</p>
+        <ul class="tags"><li>PyTorch</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>ResNet</li><li>fastai</li><li>pandas</li></ul>
+      </div>
+      <div class="skills__group">
+        <p class="label">Generative AI</p>
+        <ul class="tags"><li>RAG</li><li>Multi-agent systems</li><li>Prompt engineering</li><li>Flowise</li><li>LLM APIs</li></ul>
+      </div>
+      <div class="skills__group">
+        <p class="label">Engineering</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Flask</li><li>Streamlit</li><li>Docker</li><li>Git</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section" id="education">
+    <div class="section__head">
+      <p class="label">Education &amp; certifications</p>
+      <h2>Training</h2>
+    </div>
+    <div class="split">
+      <div>
+        <h3>BSc Computer Science</h3>
+        <p class="muted">Modern Academy, Cairo · 2021 – 2025</p>
+      </div>
+      <ul class="certs">
+        <li><strong>AI Agent Builder</strong> — AI MICROMIND. Multi-agent architecture, enterprise RAG, workflow automation.</li>
+        <li><strong>Generative AI &amp; LLM Engineering</strong> — Tips Hindawi. Transformer fine-tuning, prompt architecture, agentic systems.</li>
+        <li><strong>Artificial Intelligence &amp; Applied ML</strong> — IDEAS &amp; Concepts. End-to-end deep learning, computer vision, NLP.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="label">Contact</p>
+      <h2>Open to AI and ML engineering roles</h2>
+      <p class="contact__lead">The quickest way to reach me is email. I answer every message about a role.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="mailto:Ahmed.waled075@gmail.com">Ahmed.waled075@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/ahmed-waleed-aldahman" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/Dahmanjr" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>Ahmed Waleed · Cairo, Egypt</p>
+    <p>© 2026</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
